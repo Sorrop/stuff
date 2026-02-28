@@ -7,3 +7,29 @@
     (is (= [[\1 \1 \1]
             [\0 \0 \0]]
            (sut/file->vec "./test/sample_1.radar")))))
+
+(deftest subvec-test
+  (testing "1D case"
+    (is (= [2 3 4]
+           (sut/subvec-1d [1 2 3 4] 1 3))))
+  (testing "2D case"
+    (let [v [[1 2 3]
+             [1 2 3]]]
+      (is (= [[1 2]
+              [1 2]]
+             (sut/subvec-2d v 0 2 0 2))))))
+
+(deftest similarity-test
+  (let [x [[1 2 3]
+           [1 2 3]]
+        y [[1 2 3]
+           [1 2 3]]
+        z [[1 2 3]
+           [3 4 5]]]
+    (testing "Equal cells counting"
+      (is (= 6 (sut/total-equal-cells x y)))
+      (is (= 3 (sut/total-equal-cells x z))))
+
+    (testing "Similarity computation"
+      (is (= 1.0 (sut/vec-similarity x y)))
+      (is (= 0.5 (sut/vec-similarity x z))))))
