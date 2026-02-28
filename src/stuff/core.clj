@@ -42,8 +42,8 @@
   [radar invader]
   (let [[radar-width radar-height] (dims radar)
         [width height]             (dims invader)
-        [left right]               [0 (- radar-width width)]
-        [up down]                  [0 (- radar-height height)]]
+        [left right]               [0 (inc (- radar-width width))]
+        [up down]                  [0 (inc (- radar-height height))]]
     (for [x (range left right)
           y (range up down)]
       [x y])))

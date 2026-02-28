@@ -45,3 +45,11 @@
              (sut/dims x)))
       (is (= [2 3]
              (sut/dims y))))))
+
+(deftest starting-coords-test
+  (let [radar [[1 0 1]
+               [1 1 1]]
+        invader [[1]
+                 [1]]]
+    (is (= [[0 0] [1 0] [2 0]]
+           (sut/all-valid-starting-coords radar invader)))))
