@@ -51,5 +51,15 @@
                [1 1 1]]
         invader [[1]
                  [1]]]
-    (is (= [[0 0] [1 0] [2 0]]
-           (sut/all-valid-starting-coords radar invader)))))
+    (testing "Basic starting coordinates"
+      (is (= [[0 0] [1 0] [2 0]]
+             (sut/all-valid-starting-coords radar invader))))))
+
+(deftest find-invader-test
+  (let [radar [[1 0 1]
+               [1 1 1]]
+        invader [[1]
+                 [1]]]
+    (testing "Basic case"
+      (is (= [[0 0] [2 0]]
+             (sut/find-invader radar invader 0.9))))))

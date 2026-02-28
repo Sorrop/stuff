@@ -61,7 +61,15 @@
     inequality
   "
   [radar invader threshold]
-  )
+  (let [[width height] (dims invader)]
+    (reduce (fn [acc [x y]]
+              (let [area       (subvec-2d radar y height x width)
+                    similarity (vec-similarity area invader)]
+                (if (>= similarity threshold)
+                  (conj acc [x y])
+                  acc)))
+            []
+            (all-valid-starting-coords radar invader))))
 
 (defn -main
   "I don't do a whole lot ... yet."
