@@ -35,6 +35,21 @@
     (float (/ equals total))))
 
 
+(defn find-invader
+  "
+   Given a radar and an invader (2D vectors)
+   compute all possible invaders found in the
+   radar, based on computed similarity that 
+   is above a given threshold.
+   The computation is brute force here:
+    Generate all possible starting coordinates
+    and compute similarity score for each 
+    and keep the ones satisfying the threshold
+    inequality
+  "
+  [radar invader threshold]
+  )
+
 (defn -main
   "I don't do a whole lot ... yet."
   [& args]
