@@ -32,7 +32,7 @@
 (defn vec-similarity [x y]
   (let [total (reduce + 0 (map count x))
         equals (total-equal-cells x y)]
-    (/ equals total)))
+    (float (/ equals total))))
 
 
 (defn -main
