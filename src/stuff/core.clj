@@ -34,6 +34,9 @@
         equals (total-equal-cells x y)]
     (float (/ equals total))))
 
+(defn dims [vec-2d]
+  [(count (first vec-2d))
+   (count vec-2d)])
 
 (defn find-invader
   "

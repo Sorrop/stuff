@@ -33,3 +33,15 @@
     (testing "Similarity computation"
       (is (= 1.0 (sut/vec-similarity x y)))
       (is (= 0.5 (sut/vec-similarity x z))))))
+
+(deftest dims-test
+  (let [x [[1 2 3]
+           [1 2 3]]
+        y [[1 2]
+           [1 2]
+           [1 2]]]
+    (testing "Dimensions computation"
+      (is (= [3 2]
+             (sut/dims x)))
+      (is (= [2 3]
+             (sut/dims y))))))
