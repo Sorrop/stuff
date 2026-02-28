@@ -17,6 +17,18 @@
           (subvec-1d r column width))
         (subvec-1d v row height)))
 
+(defn total-equal-cells
+  [x y]
+  (->> (map (fn [a b]
+              (map (fn [c1 c2]
+                     (if (= c1 c2) 1 0))
+                   a
+                   b))
+            x
+            y)
+       flatten
+       (reduce + 0)))
+
 (defn -main
   "I don't do a whole lot ... yet."
   [& args]
