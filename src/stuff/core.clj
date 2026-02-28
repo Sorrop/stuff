@@ -9,7 +9,9 @@
 
 (defn subvec-1d
   [v column width]
-  (subvec v column (+ column width)))
+  (if (> (+ column width) (count v))
+    (subvec v column)
+    (subvec v column (+ column width))))
 
 (defn subvec-2d
   [v row height column width]
@@ -51,9 +53,9 @@
 (defn find-invader
   "
    Given a radar and an invader (2D vectors)
-   compute all possible invaders found in the
-   radar, based on computed similarity that 
-   is above a given threshold.
+   compute all possible starting coordinates
+   of invaders found in the radar, based on 
+   computed similarity that is above a given threshold.
    The computation is brute force here:
     Generate all possible starting coordinates
     and compute similarity score for each 

@@ -12,6 +12,9 @@
   (testing "1D case"
     (is (= [2 3 4]
            (sut/subvec-1d [1 2 3 4] 1 3))))
+  (testing "1D case - large width"
+    (is (= [2 3 4]
+           (sut/subvec-1d [1 2 3 4] 1 5))))
   (testing "2D case"
     (let [v [[1 2 3]
              [1 2 3]]]
@@ -62,4 +65,10 @@
                  [1]]]
     (testing "Basic case"
       (is (= [[0 0] [2 0]]
-             (sut/find-invader radar invader 0.9))))))
+             (sut/find-invader radar invader 0.9)))))
+
+  (let [invader [[\a \b]
+                 [\c \d]]
+        radar   [[\c \d]]]
+    (testing "Edge case - top row not visible"
+      (sut/find-invader radar invader 0.9))))
