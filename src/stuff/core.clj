@@ -38,6 +38,16 @@
   [(count (first vec-2d))
    (count vec-2d)])
 
+(defn all-valid-starting-coords
+  [radar invader]
+  (let [[radar-width radar-height] (dims radar)
+        [width height]             (dims invader)
+        [left right]               [0 (- radar-width width)]
+        [up down]                  [0 (- radar-height height)]]
+    (for [x (range left right)
+          y (range up down)]
+      [x y])))
+
 (defn find-invader
   "
    Given a radar and an invader (2D vectors)
