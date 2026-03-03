@@ -1,32 +1,15 @@
 # stuff
 
-FIXME: description
-
-## Installation
-
-Download from https://example.com/FIXME.
+Find invaders within a radar grid
 
 ## Usage
 
-FIXME: explanation
-
-    $ java -jar stuff-0.1.0-standalone.jar [args]
+    $ java -jar stuff-0.1.0-standalone.jar radar.path threshold invader_1.path
 
 ## Options
 
-FIXME: listing of options this app accepts.
+The threshold needs to be a value between 0.0 and 1.0 and the rest of the arguments can be as many invader file paths as you want.
 
-## Examples
-
-...
-
-### Bugs
-
-...
-
-### Any Other Sections
-### That You Think
-### Might be Useful
 
 ## License
 
