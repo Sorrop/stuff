@@ -102,11 +102,12 @@
           radar      (file->vec radar-path)
           threshold  (parse-double (second args))
           invaders   (rest (rest args))]
-      (if (<= 0.0 threshold 1.0)
+      (if (not (<= 0.0 threshold 1.0))
         (println (format "Invalid threshold given: %s" threshold))
         (doseq [invader-path invaders
                 :let [invader      (file->vec invader-path)
                       match-coords (find-invader radar invader threshold)]]
           (println (format "Results for %s:" invader-path))
-          (println match-coords)
+          (println (format "Found %s match(es) at: %s"
+                           (count match-coords) match-coords))
           (println "\n====================\n"))))))
