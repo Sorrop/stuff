@@ -95,6 +95,18 @@
             (all-valid-starting-coords radar invader))))
 
 (defn -main
-  "I don't do a whole lot ... yet."
   [& args]
-  (println "Hello, World!"))
+  (if (< (count args) 3)
+    (println "Please provide a radar, a threshold and at least one invader")
+    (let [radar-path (first args)
+          radar      (file->vec radar-path)
+          threshold  (parse-double (second args))
+          invaders   (rest (rest args))]
+      (if (<= 0.0 threshold 1.0)
+        (println (format "Invalid threshold given: %s" threshold))
+        (doseq [invader-path invaders
+                :let [invader      (file->vec invader-path)
+                      match-coords (find-invader radar invader threshold)]]
+          (println (format "Results for %s:" invader-path))
+          (println match-coords)
+          (println "\n====================\n"))))))
