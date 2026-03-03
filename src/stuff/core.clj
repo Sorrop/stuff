@@ -8,10 +8,13 @@
          (mapv vec))))
 
 (defn subvec-1d
-  [v column width]
-  (if (> (+ column width) (count v))
-    (subvec v column)
-    (subvec v column (+ column width))))
+  [v row h]
+  (let [row (if (neg? row) 0 row)]
+    (if (> row (count v))
+      []
+      (if (> (+ row h) (count v))
+        (subvec v row)
+        (subvec v row (+ row h))))))
 
 (defn subvec-2d
   [v row height column width]
@@ -41,13 +44,17 @@
    (count vec-2d)])
 
 (defn all-valid-starting-coords
+  "
+   Outputs all valid starting coordinates of an invader.
+   We cover tthe edge cases where an invader is partially
+   present in the radar at the edges.
+   So the coordinates can start from negative
+  "
   [radar invader]
   (let [[radar-width radar-height] (dims radar)
-        [width height]             (dims invader)
-        [left right]               [0 (inc (- radar-width width))]
-        [up down]                  [0 (inc (- radar-height height))]]
-    (for [x (range left right)
-          y (range up down)]
+        [width height]             (dims invader)]
+    (for [x (range (- 1 width) radar-width) 
+          y (range (- 1 height) radar-height)]
       [x y])))
 
 (defn find-invader
@@ -65,10 +72,24 @@
   [radar invader threshold]
   (let [[width height] (dims invader)]
     (reduce (fn [acc [x y]]
-              (let [area       (subvec-2d radar y height x width)
-                    similarity (vec-similarity area invader)]
-                (if (>= similarity threshold)
-                  (conj acc [x y])
+              (let [overlap-h (- height (max 0 (- y)))
+                    overlap-w (- width  (max 0 (- x)))]
+                (if (and (pos? overlap-h)
+                         (pos? overlap-w))
+                  (let [area            (subvec-2d radar y overlap-h x overlap-w)
+                        clipped-invader (subvec-2d invader
+                                                   (if (neg? y)
+                                                     (- y)
+                                                     0)
+                                                   overlap-h
+                                                   (if (neg? x)
+                                                     (- x)
+                                                     0)
+                                                   overlap-w)
+                        similarity      (vec-similarity area clipped-invader)]
+                    (if (>= similarity threshold)
+                      (conj acc [x y])
+                      acc))
                   acc)))
             []
             (all-valid-starting-coords radar invader))))

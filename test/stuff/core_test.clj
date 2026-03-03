@@ -55,20 +55,48 @@
         invader [[1]
                  [1]]]
     (testing "Basic starting coordinates"
-      (is (= [[0 0] [1 0] [2 0]]
+      (is (= [[0 -1] [0 0] [0 1]
+              [1 -1] [1 0] [1 1]
+              [2 -1] [2 0] [2 1]]
              (sut/all-valid-starting-coords radar invader))))))
 
 (deftest find-invader-test
-  (let [radar [[1 0 1]
-               [1 1 1]]
+  (let [radar   [[1 0 1]
+                 [1 1 1]]
         invader [[1]
                  [1]]]
     (testing "Basic case"
-      (is (= [[0 0] [2 0]]
+      (is (= [[0 -1] [0 0]  [0 1]
+              [1 1]  [2 -1] [2 0]
+              [2 1]]
              (sut/find-invader radar invader 0.9)))))
 
   (let [invader [[\a \b]
                  [\c \d]]
         radar   [[\c \d]]]
-    (testing "Edge case - top row not visible"
-      (sut/find-invader radar invader 0.9))))
+    (testing "Edge case - partial top"
+      (is (= [[0 -1]]
+             (sut/find-invader radar invader 0.9)))))
+
+  (let [invader [[\a \b]
+                 [\c \d]]
+        radar   [[\a]
+                 [\c]]]
+    (testing "Edge case - partial right"
+      (is (= [[0 0]]
+             (sut/find-invader radar invader 0.9)))))
+
+  (let [invader [[\a \b]
+                 [\c \d]]
+        radar   [[\e \e]
+                 [\a \b]]]
+    (testing "Edge case - partial bottom"
+      (is (= [[0 1]] (sut/find-invader radar invader 0.9)))))
+
+  (let [invader [[\a \b]
+                 [\c \d]]
+        radar   [[\b \e]
+                 [\d \e]]]
+    (testing "Edge case - partial left"
+      (is (= [[-1 0]]
+             (sut/find-invader radar invader 0.9))))))
